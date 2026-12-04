@@ -15,7 +15,7 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
   const googleSignInAvailable =false;
   if (!app.locals.allowGuestAccess) {
     for (const key of [...googleKeys, 'SESSION_SECRET']) {
-     break;
+      console.log("key found");
     }
   }
   
