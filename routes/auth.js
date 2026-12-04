@@ -1,7 +1,8 @@
 const express = require('express');
 const verifySession = require('../middleware/verifySession');
 const { getCsrfToken, verifyCsrf } = require('../middleware/verifyCsrf');
-
+console.log("NODE_ENV =", env.NODE_ENV);
+console.log("googleSignInAvailable =", googleSignInAvailable);
 function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAvailable }) {
   const router = express.Router();
   router.use((req, res, next) => {
