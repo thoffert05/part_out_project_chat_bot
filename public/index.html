@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Part Out Tracker</title>
+  <style>
+    #projectProgress { display: block; width: min(100%, 32rem); height: 1.25rem; accent-color: #237a42; }
+    #partsOverview { margin-bottom: 1.5rem; }
+    #partsList ul { list-style: none; padding: 0; }
+    #partsList li { padding: 0.75rem; margin-bottom: 0.5rem; border: 1px solid #d5d9dc; border-radius: 0.35rem; }
+    #partsList img { vertical-align: middle; margin-right: 0.5rem; }
+    #partsList input[type="number"] { width: 4rem; }
+    #partsList .part-complete { background: #f2f3f4; color: #555; }
+    .completion-label { margin-left: 0.75rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <p id="authStatus" role="status">Checking sign-in...</p>
+    <a id="signInLink" href="/auth/google" hidden>Sign in with Google</a>
+    <button id="signOutBtn" type="button" hidden>Sign out</button>
+    <a id="adminLink" href="?admin=1" hidden>Admin dashboard</a>
+  </header>
+
+  <div id="homeView" hidden>
+    <a href="/Builder_Chat.html">Chat Agent</a></ref>
+    <h1>Create New Project</h1>
+
+    <form id="projectForm">
+      <label for="projectNameInput">Project Name:</label>
+      <input type="text" id="projectNameInput" placeholder="e.g. My Custom Build">
+      <label for="setNumberInput">LEGO Set Number:</label>
+      <input type="text" id="setNumberInput" placeholder="e.g. 30730" required>
+      <button type="submit" id="createBtn">Create Project</button>
+    </form>
+
+    <div id="statusMessage"></div>
+
+    <h2>Projects</h2>
+    <div id="projectsList"></div>
+  </div>
+
+  <div id="partsView" hidden>
+    <a id="projectsBackLink" href="/">Back to Projects</a>
+    <h1 id="projectTitle"></h1>
+    <h2 id="setTitle">Loading project...</h2>
+    <h3>Set Information</h3>
+    <div id="setThumbnail"></div>
+    <p id="setInstructions">Retrieving instructions...</p>
+    <p id="setYear">Retrieving set information...</p>
+    <p id="setTheme"></p>
+    <p id="setSubtheme"></p>
+    <p id="setPieces"></p>
+    <i>Set information provided courtesy of
+      <a href="https://www.brickset.com" target="_blank">Brickset</a>
+    </i>
+    <h2>Project Parts</h2>
+    <div id="partsStatus"></div>
+    <div id="partsOverview" hidden>
+      <p id="progressSummary" role="status"></p>
+      <progress id="projectProgress" value="0" max="1" aria-label="Collected pieces" aria-describedby="progressSummary"></progress>
+      <p><label><input id="hideCompleted" type="checkbox"> Hide completed</label></p>
+    </div>
+    <div id="partsList"></div>
+  </div>
+
+  <section id="adminView" hidden aria-labelledby="adminTitle">
+    <a href="/">My projects</a>
+    <h1 id="adminTitle">Admin dashboard</h1>
+    <p id="adminSummary" role="status"></p>
+    <button id="refreshAdminBtn" type="button">Refresh dashboard</button>
+    <h2>All projects</h2>
+    <p>Inspect projects or delete them with their saved progress. Only owners can edit quantities.</p>
+    <div id="adminProjectsList"></div>
+  </section>
+
+  <script src="https://cdn.socket.io/4.0.0/socket.io.min.js"></script>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+

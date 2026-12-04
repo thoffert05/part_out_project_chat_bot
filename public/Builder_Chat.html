@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Builder Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+    
+    
+    <div class="container py-4">
+        <a href="/">Back to Projects</a>
+        <h1><img src="https://imgs.search.brave.com/-qMaXDGBwM0U6K2D659QTUZNFiX7O9JNQOoIrtAWBfM/rs:fit:500:0:1:0/g:ce/aHR0cHM6Ly9hc3Nl/dHMubGVnby5jb20v/bG9nb3MvdjQuNS4w/L2JyYW5kLWxlZ28u/c3Zn" alt="LEGO Logo" style="width:100px;height:auto;"/>Lego Builder Chat</h1>
+        <h4>with NodeJS + Express + WebSocket + OpenRouter</h4>
+         
+        <!-- Bootstrap Tabs -->
+
+        <ul class="nav nav-tabs justify-content-center mt-4" id="movieTabs" role="tablist">
+
+            LEGO® is a trademark of the LEGO Group of companies which does not sponsor, authorize, or endorse this project.
+
+This educational project was developed by students for academic purposes. Set and part information is provided through publicly available LEGO-related data sources and APIs.
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="smart-tab" data-bs-toggle="tab" data-bs-target="#smart"
+                    type="button" role="tab" aria-controls="smart" aria-selected="false">🤖👷 help chat</button>
+            </li>
+        </ul>
+
+
+
+        <div class="tab-content" id="movieTabsContent">
+            
+
+            <!-- Smart Search Tab -->
+            <div class="tab-pane fade show active" id="smart" role="tabpanel" aria-labelledby="smart-tab">
+                <div class="chatbox mt-4">
+                    <div class="alert alert-warning text-center" role="alert">
+                        This chat uses OpenRouter for live responses.  Discuss your sets with the agent.
+                    </div>
+                    <h3>Ask an Agent (Live)</h3>
+                    <div id="chatWindow" class="chat-window border rounded p-2 mb-2">
+                        <div class="message agent-message">
+                            <small class="timestamp" id="agentTimestamp"></small>
+                            <p>👷 Agent (OpenRouter): Hi there! Ask me about your sets which part will help you complete the most sets for example! </p>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="chatInput" class="form-control" placeholder="Ask about a set...">
+                        <button id="sendChatBtn" class="btn btn-primary">Send</button>
+                    </div>
+                    <div class="return group">
+                        <button id="returnToProjectList" class="btn btn-primary">Return to Project List</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap + Socket.IO + App Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
