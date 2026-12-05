@@ -401,7 +401,7 @@ io.on('connection', (socket) => {
     (async () => {
       const requestedProject = await Project.findById(projectId);
       val userId = socket.request.session?.passport?.user?.id;
-      if (process.env.DEMO_MODE === 'true') {
+      if (env.DEMO_MODE === 'true') {
        userId = '6ac9ce390ab3d9be664c012f';
       }
       const role = socket.request.session?.passport?.user?.role;
