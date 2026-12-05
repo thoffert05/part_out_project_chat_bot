@@ -605,6 +605,8 @@ io.on('connection', (socket) => {
 });
     app.get('/messages', verifySession, async (req, res) => {
     try {
+      //temporary becasue google auth is incompatable with this version
+                userId = '6ac9ce390ab3d9be664c012f';
         const messages = await Message.find({ userId: req.userId }).sort({ createdAt: 1 });
         res.json(messages);
     } catch (err) {
