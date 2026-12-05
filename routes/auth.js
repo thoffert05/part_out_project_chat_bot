@@ -46,7 +46,7 @@ function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAva
     res.redirect('/');
   });
 })(req, res, next);
-
+});
   router.get('/me', verifySession, (req, res) => {
     const { _id, displayName, email, role } = req.user;
     res.json({
