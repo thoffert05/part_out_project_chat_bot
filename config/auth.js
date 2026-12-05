@@ -58,7 +58,15 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
     nonce: true
   }, async (issuer, profile, done) => {
     try {
-      if (issuer !== 'https://accounts.google.com' || !profile.id) return done(null, false);
+      console.log('=== GOOGLE LOGIN START ===');
+    console.log('Issuer:', issuer);
+    console.log('Profile ID:', profile?.id);
+    console.log('Email:', profile?.emails?.[0]?.value);
+    console.log('Display Name:', profile?.displayName);
+      if (issuer !== 'https://accounts.google.com' || !profile.id) 
+         console.log('FAILED ISSUER OR PROFILE CHECK');
+        return done(null, false);
+     
       // Match Google's stable subject ID, never link accounts by email alone.
       const user = await userModel.findOneAndUpdate(
         { googleId: profile.id },
@@ -71,8 +79,13 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
         },
         { upsert: true, returnDocument: 'after', runValidators: true, setDefaultsOnInsert: true }
       );
+      console.log('DATABASE UPSERT SUCCESS');
+    console.log('USER ID:', user?._id);
+    console.log('USERNAME:', user?.username);
       done(null, user);
     } catch (error) {
+      console.error('GOOGLE AUTH ERROR');
+    console.error(error);
       done(error);
     }
   }));
