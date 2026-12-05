@@ -57,6 +57,7 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
     scope: ['email', 'profile'], // The strategy adds openid automatically.
     nonce: true
   }, async (issuer, profile, done) => {
+    console.log('=== Entering Function ===');
     try {
       console.log('=== GOOGLE LOGIN START ===');
     console.log('Issuer:', issuer);
