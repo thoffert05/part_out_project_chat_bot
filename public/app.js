@@ -544,6 +544,7 @@ async function initializeAuth() {
     if (!response.ok) throw new Error('Unable to check sign-in. Reload the page to try again.');
     const data = await response.json();
     csrfToken = data.csrfToken;
+    data.isGuest=true;
     authStatus.textContent = data.isGuest
       ? (data.googleSignInAvailable
         ? 'Using shared guest projects. Sign in to use your personal projects.'
