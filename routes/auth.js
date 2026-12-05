@@ -16,15 +16,19 @@ function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAva
     next();
   });
   router.get('/google', passport.authenticate('google'));
-
+try {
   router.get('/google/callback', (req, res, next) => {
     console.log('GOOGLE CALLBACK ROUTE HIT');
+    
     console.log('Query:', req.query);
     if (typeof req.query.code !== 'string' || !req.query.code) {
       console.log('NO CODE RETURNED');
       return res.redirect('/?authError=google');
     }
     console.log("Passport authenticate called");
+    } catch (e) {
+  console.error('ERROR BEFORE PASSPORT', e);
+}
     passport.authenticate('google', (error, user, info) => {
   console.log('=== PASSPORT CALLBACK ===');
   console.log('Error:', error);
