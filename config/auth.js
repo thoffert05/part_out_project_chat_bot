@@ -8,6 +8,7 @@ const createAuthRouter = require('../routes/auth');
 
 // Dependencies can be supplied by tests without connecting to Google or MongoDB.
 function configureAuth(app, { env = process.env, store, userModel = User } = {}) {
+  console.log('=== Entering Auth Function ===');
   const production = env.NODE_ENV === 'production';
   // Teammates can run locally without setting up Google; production stays protected.
   app.locals.allowGuestAccess = env.ALLOW_GUEST_ACCESS !== 'false' && !production;
@@ -103,6 +104,7 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
   app.use(passport.initialize());
   app.use(passport.session());
   app.use('/auth', createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAvailable }));
+  console.log('=== Returning Passport ===');
   return passport;
 }
 
