@@ -400,7 +400,10 @@ io.on('connection', (socket) => {
   try {
     (async () => {
       const requestedProject = await Project.findById(projectId);
-      const userId = socket.request.session?.passport?.user?.id;
+      val userId = socket.request.session?.passport?.user?.id;
+      if (process.env.DEMO_MODE === 'true') {
+       userId = '6ac9ce390ab3d9be664c012f';
+      }
       const role = socket.request.session?.passport?.user?.role;
       console.log('Socket connection for project:', projectId, 'by user:', userId, 'with role:', role);
       if (requestedProject.userId.toString() === userId || role === 'admin') {
@@ -428,6 +431,7 @@ mongoose.connect(MONGODB_URI)
 //---------------------------Chat Bot---------------------------
 io.on('connection', (socket) => {
     console.log('CONNECTED', socket.id);
+  
 });
   const openRouterModel = process.env.OPENROUTER_MODEL || 'openrouter/free';
   // WebSocket: handle client connections
@@ -435,6 +439,7 @@ io.on('connection', (socket) => {
     console.log('A user connected:', socket.id);
     socket.on('setUserId', (userId) => {
         socket.userId = userId;
+      
         console.log('User associated with socket:', userId);
     });
     // When a user sends a message...
