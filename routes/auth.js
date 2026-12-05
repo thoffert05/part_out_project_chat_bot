@@ -24,6 +24,7 @@ function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAva
       console.log('NO CODE RETURNED');
       return res.redirect('/?authError=google');
     }
+    console.log("Passport authenticate called");
     passport.authenticate('google', (error, user, info) => {
   console.log('=== PASSPORT CALLBACK ===');
   console.log('Error:', error);
