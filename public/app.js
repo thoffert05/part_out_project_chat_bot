@@ -563,7 +563,7 @@ async function initializeAuth() {
     adminSummary.textContent = '';
     adminProjectsList.replaceChildren();
     console.log('project ID',projectId);
-    homeView.hidden = Boolean(projectId) || adminPage;
+    //homeView.hidden = Boolean(projectId) || adminPage;
     partsView.hidden = !projectId;
     const backLink = document.getElementById('projectsBackLink');
     backLink.href = adminPage ? '?admin=1' : '/';
