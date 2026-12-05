@@ -24,16 +24,28 @@ function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAva
       console.log('NO CODE RETURNED');
       return res.redirect('/?authError=google');
     }
-    passport.authenticate('google', (error, user) => {
-      // Do not return provider responses, tokens, or account details on failure.
-      if (error || !user) return res.redirect('/?authError=google');
-      req.logIn(user, loginError => {
-        if (loginError) return next(loginError);
-        // Passport regenerates and saves the session before invoking this callback.
-        res.redirect('/');
-      });
-    })(req, res, next);
+    passport.authenticate('google', (error, user, info) => {
+  console.log('=== PASSPORT CALLBACK ===');
+  console.log('Error:', error);
+  console.log('User:', user);
+  console.log('Info:', info);
+
+  if (error || !user) {
+    console.log('=== AUTH FAILED ===');
+    return res.redirect('/?authError=google');
+  }
+
+  console.log('=== AUTH SUCCEEDED ===');
+
+  req.logIn(user, loginError => {
+    console.log('Login Error:', loginError);
+
+    if (loginError) return next(loginError);
+
+    console.log('=== LOGIN SUCCEEDED ===');
+    res.redirect('/');
   });
+})(req, res, next);
 
   router.get('/me', verifySession, (req, res) => {
     const { _id, displayName, email, role } = req.user;
