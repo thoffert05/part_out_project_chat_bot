@@ -18,7 +18,10 @@ function createAuthRouter(passport, { cookieName, cookieOptions, googleSignInAva
   router.get('/google', passport.authenticate('google'));
 
   router.get('/google/callback', (req, res, next) => {
+    console.log('CALLBACK HIT');
+    
     if (typeof req.query.code !== 'string' || !req.query.code) {
+      console.log('QUERY CODE: '+req.query.code);
       return res.redirect('/?authError=google');
     }
     passport.authenticate('google', (error, user) => {
