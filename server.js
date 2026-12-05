@@ -130,7 +130,7 @@ async function fetchRebrickableSetParts(setNumber) {
       {
           upsert: true,
           returnDocument: 'after',
-          runValidators: true
+          runidators: true
       }
   );
   return setParts;
@@ -195,8 +195,8 @@ app.get('/projects/:projectId/part-lots', async (req, res) => {
   try {
     const { projectId } = req.params;
 
-    if (!mongoose.Types.ObjectId.isValid(projectId)) {
-      return res.status(400).json({ error: 'Invalid project ID format.' });
+    if (!mongoose.Types.ObjectId.isid(projectId)) {
+      return res.status(400).json({ error: 'Inid project ID format.' });
     }
 
     // Get user's project part list as JS Objects
@@ -249,7 +249,7 @@ app.put('/projects/:projectId', async (req, res) => {
     const updatedProject = await Project.findByIdAndUpdate(
       projectId,
       { projectName: projectName },
-      { returnDocument: 'after', runValidators: true }
+      { returnDocument: 'after', runidators: true }
     );
 
     if (!updatedProject) {
@@ -330,7 +330,7 @@ app.get('/sets/:setNumber', async (req, res) => {
     {
         upsert: true,
         returnDocument: 'after',
-        runValidators: true
+        runidators: true
     }
     );
     return res.status(200).json(set);
@@ -386,7 +386,7 @@ app.get('/sets/instructions/:setNumber', async (req, res) => {
 // Return JSON for unexpected middleware/session errors without exposing details.
 app.use((error, req, res, next) => {
   const status = error.status === 400 ? 400 : 500;
-  res.status(status).json({ error: status === 400 ? 'Invalid request.' : 'Internal server error.' });
+  res.status(status).json({ error: status === 400 ? 'Inid request.' : 'Internal server error.' });
 });
 
 // Associate client with channel corresponding to currently-open project
@@ -400,7 +400,7 @@ io.on('connection', (socket) => {
   try {
     (async () => {
       const requestedProject = await Project.findById(projectId);
-      val userId = socket.request.session?.passport?.user?.id;
+       let userId = socket.request.session?.passport?.user?.id;
       if (env.DEMO_MODE === 'true') {
        userId = '6ac9ce390ab3d9be664c012f';
       }
