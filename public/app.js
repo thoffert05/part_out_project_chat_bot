@@ -25,6 +25,7 @@ window.addEventListener('beforeunload', event => {
 });
 
 function showSignedOut(message = 'Sign in to create and view your projects.') {
+   console.log('signout');
   csrfToken = null;
   homeView.hidden = true;
   partsView.hidden = true;
@@ -561,6 +562,7 @@ async function initializeAuth() {
     adminView.hidden = !adminPage || Boolean(projectId);
     adminSummary.textContent = '';
     adminProjectsList.replaceChildren();
+    console.log('project ID',projectId);
     homeView.hidden = Boolean(projectId) || adminPage;
     partsView.hidden = !projectId;
     const backLink = document.getElementById('projectsBackLink');
