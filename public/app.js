@@ -4,7 +4,7 @@ const setNumberInput = document.getElementById('setNumberInput');
 const createBtn = document.getElementById('createBtn');
 const statusMessage = document.getElementById('statusMessage');
 
-const homeView = document.getElementById('homeView');
+//const homeView = document.getElementById('homeView');
 const partsView = document.getElementById('partsView');
 const authStatus = document.getElementById('authStatus');
 const signInLink = document.getElementById('signInLink');
