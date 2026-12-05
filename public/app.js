@@ -25,9 +25,8 @@ window.addEventListener('beforeunload', event => {
 });
 
 function showSignedOut(message = 'Sign in to create and view your projects.') {
-   console.log('signout');
   csrfToken = null;
-  homeView.hidden = true;
+  //homeView.hidden = true;
   partsView.hidden = true;
   adminView.hidden = true;
   adminLink.hidden = true;
