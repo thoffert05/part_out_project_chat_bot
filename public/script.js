@@ -1,5 +1,5 @@
 // Specify the base URL for the backend
-const BASE_URL = 'http://localhost:3000'; // Change this when deploying to production
+const BASE_URL = 'https://part-out-project-chat-bot-1.onrender.com/'; // Change this when deploying to production
 
 
 document.getElementById('agentTimestamp').textContent = new Date().toLocaleString('en-US');
