@@ -12,13 +12,12 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
   // Teammates can run locally without setting up Google; production stays protected.
   app.locals.allowGuestAccess = env.ALLOW_GUEST_ACCESS !== 'false' && !production;
   const googleKeys = ['GOOGLE_CLIENT_ID', 'GOOGLE_CLIENT_SECRET', 'GOOGLE_CALLBACK_URL'];
-  const googleSignInAvailable =false;
+  const googleSignInAvailable = googleKeys.every(key => env[key]?.trim());
   if (!app.locals.allowGuestAccess) {
     for (const key of [...googleKeys, 'SESSION_SECRET']) {
-      console.log("key found");
+      if (!env[key]?.trim()) throw new Error(`${key} must be set in .env.`);
     }
   }
-  
   // A temporary development secret avoids requiring extra teammate configuration.
   // Set SESSION_SECRET to keep login sessions valid across server restarts.
   const sessionSecret = env.SESSION_SECRET?.trim() || randomBytes(32).toString('hex');
