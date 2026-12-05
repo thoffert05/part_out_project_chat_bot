@@ -66,8 +66,12 @@ function configureAuth(app, { env = process.env, store, userModel = User } = {})
     console.log('Email:', profile?.emails?.[0]?.value);
     console.log('Display Name:', profile?.displayName);
       if (issuer !== 'https://accounts.google.com' || !profile.id) 
+      {
+        console.log('Issuer:', issuer);
+console.log('Profile ID:', profile.id);
          console.log('FAILED ISSUER OR PROFILE CHECK');
         return done(null, false);
+      }
      
       // Match Google's stable subject ID, never link accounts by email alone.
       const user = await userModel.findOneAndUpdate(
