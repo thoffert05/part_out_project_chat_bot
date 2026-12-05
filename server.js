@@ -401,9 +401,7 @@ io.on('connection', (socket) => {
     (async () => {
       const requestedProject = await Project.findById(projectId);
        let userId = socket.request.session?.passport?.user?.id;
-      if (env.DEMO_MODE === 'true') {
-       userId = '6ac9ce390ab3d9be664c012f';
-      }
+      
       const role = socket.request.session?.passport?.user?.role;
       console.log('Socket connection for project:', projectId, 'by user:', userId, 'with role:', role);
       if (requestedProject.userId.toString() === userId || role === 'admin') {
@@ -437,6 +435,9 @@ io.on('connection', (socket) => {
   // WebSocket: handle client connections
   io.on('connection', (socket) => {
     console.log('A user connected:', socket.id);
+    if (env.DEMO_MODE === 'true') {
+       userId = '6ac9ce390ab3d9be664c012f';
+      }
     socket.on('setUserId', (userId) => {
         socket.userId = userId;
       
@@ -467,7 +468,9 @@ io.on('connection', (socket) => {
                 if (!process.env.OPENROUTER_API_KEY) {
                     throw new Error('Missing OPENROUTER_API_KEY in .env');
                 }
-                
+                if (env.DEMO_MODE === 'true') {
+                   userId = '6ac9ce390ab3d9be664c012f';
+                  }
                 //find all projects for that user
                 const projects = await Project.find({userId: userId});
                 console.log('Projects found:', projects.length);
